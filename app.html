@@ -1004,7 +1004,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
       </div>
       <div class="success-msg" id="citaSuccess" style="display:none;">
         <div class="success-main">✓ <span data-t="citas-success-main">¡Solicitud enviada!</span></div>
-        <div class="success-sub" data-t="citas-success-sub">Ana se pondrá en contacto pronto para confirmar por WhatsApp o llamada. 🐾</div>
+        <div class="success-sub" data-t="citas-success-sub">Nos pondremos en contacto pronto para confirmar por WhatsApp o llamada. 🐾</div>
       </div>
     </div>
   </div><!-- /page-citas -->
@@ -1244,7 +1244,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 ══════════════════════════════════════════ -->
 <script>
 // ─── CONFIG ──────────────────────────────────────────────────────
-const ADMIN_PASSWORD = 'tiamo'; // ← Ana puede cambiar esto
+const ADMIN_PASSWORD = 'tiamo'; // ← el equipo puede cambiar esto
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJk61vpNYPx-ULvV3FeSj19VpAOpMEWpBKuOaXJstO3DVPWkQufw6kvXCvYgsiClBQ/exec';
 
 // ─── STATE ───────────────────────────────────────────────────────
@@ -2625,7 +2625,7 @@ const T = {
     'citas-timeofday':'Horario preferido','citas-days':'Días preferidos (puede marcar varios)',
     'citas-note':'Nota adicional (opcional)','citas-btn':'Enviar solicitud de cita →',
     'citas-success-main':'¡Solicitud enviada!',
-    'citas-success-sub':'Ana se pondrá en contacto pronto para confirmar por WhatsApp o llamada. 🐾',
+    'citas-success-sub':'Nos pondremos en contacto pronto para confirmar por WhatsApp o llamada. 🐾',
     'foot_visit':'Visítanos','foot_where':'¿Dónde estamos?','foot_hours':'Horario · Lunes a viernes, 10:00 – 19:00',
     'foot_maps':'Cómo llegar','foot_call':'Llamar','foot_wa':'WhatsApp',
     'urg-normal-sub':'Revisión rutinaria, vacunas, chequeo general',
@@ -2680,7 +2680,7 @@ const T = {
     'citas-timeofday':'Preferred time','citas-days':'Preferred days (select multiple)',
     'citas-note':'Additional note (optional)','citas-btn':'Send appointment request →',
     'citas-success-main':'Request sent!',
-    'citas-success-sub':'Ana will be in touch soon to confirm via WhatsApp or call. 🐾',
+    'citas-success-sub':'We will be in touch soon to confirm via WhatsApp or call. 🐾',
     'foot_visit':'Visit us','foot_where':'Where to find us','foot_hours':'Hours · Monday to Friday, 10:00 – 19:00',
     'foot_maps':'Get directions','foot_call':'Call','foot_wa':'WhatsApp',
     'urg-normal-sub':'Routine checkup, vaccines, general exam',
@@ -3058,7 +3058,7 @@ function generatePDF() {
 // ─── LIVE SYNC FROM GOOGLE SHEET ─────────────────────────────────
 let syncInterval = null;
 let lastSyncTime = null;
-let seenRegistroIds = new Set();   // ids we've already shown to Ana (read-state)
+let seenRegistroIds = new Set();   // ids we've already shown in the admin (read-state)
 let seenCitaIds = new Set();
 let isFirstSync = true;
 
@@ -3213,7 +3213,7 @@ async function liveSync(showIndicator=true) {
       appointmentRequests = data.citas.map(citaFromSheet);
     }
 
-    // On first sync, mark everything as already seen (don't flood Ana with 40 "NUEVO" badges)
+    // On first sync, mark everything as already seen (don't flood the admin with 40 "NUEVO" badges)
     if (isFirstSync) {
       patients.forEach(p => {
         (p.visits||[]).forEach(v => seenRegistroIds.add(rowId('reg', v)));
@@ -3709,7 +3709,7 @@ function openWhatsAppForAppt(id){
   if(!phone){ alert('Sin número de teléfono.'); return; }
   if(!phone.startsWith('52')&&phone.length===10) phone='52'+phone;
   const first=(a.name||'').split(' ')[0];
-  const msg=`¡Hola ${first}! 🐾 Soy Ana de Anamalitos. Te confirmo la cita de ${a.pet||'tu mascota'} el ${formatLongDate(a.date)} a las ${a.time}. ¡Nos vemos! 💚`;
+  const msg=`¡Hola ${first}! 🐾 Somos el equipo de Anamalitos. Te confirmamos la cita de ${a.pet||'tu mascota'} el ${formatLongDate(a.date)} a las ${a.time}. ¡Nos vemos! 💚`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
@@ -3863,7 +3863,7 @@ function savePatientNote(patientId) {
 function confirmRequest(id) {
   const r = appointmentRequests.find(r=>r.id===id);
   if (!r) return;
-  // Open the scheduling modal — Ana picks a real date + time, which puts it on the calendar.
+  // Open the scheduling modal — the vet picks a real date + time, which puts it on the calendar.
   openApptModal(null, r);
 }
 function _legacyConfirmRequest(id) {
@@ -3910,17 +3910,17 @@ function openWhatsApp(id) {
   if (!phone) { alert('No hay número de teléfono para este cliente.'); return; }
   if (!phone.startsWith('52') && phone.length===10) phone = '52'+phone;
 
-  // Build a friendly, personal message – Ana can still edit before sending
+  // Build a friendly, personal message – the user can still edit before sending
   const firstName = (r.name||'').split(' ')[0];
   const dayMap = {Lun:'lunes',Mar:'martes','Mié':'miércoles',Jue:'jueves',Vie:'viernes'};
   const dayPref = r.days && r.days.length ? r.days.map(d=>dayMap[d]||d).join(' o ') : '';
   const timeMap = {'mañana':'por la mañana','tarde':'por la tarde','noche':'por la noche'};
   const timePref = r.timepref && timeMap[r.timepref] ? timeMap[r.timepref] : '';
 
-  let msg = `¡Hola ${firstName}! 🐾 Soy Ana de Anamalitos. `;
-  msg += `Recibí tu solicitud de cita para ${r.pet}. `;
+  let msg = `¡Hola ${firstName}! 🐾 Somos el equipo de Anamalitos. `;
+  msg += `Recibimos tu solicitud de cita para ${r.pet}. `;
   if (dayPref || timePref) {
-    msg += `Te puedo ofrecer ${dayPref?dayPref:''}${dayPref&&timePref?' ':''}${timePref?timePref:''} — `;
+    msg += `Te podemos ofrecer ${dayPref?dayPref:''}${dayPref&&timePref?' ':''}${timePref?timePref:''} — `;
   }
   msg += `¿qué día y hora te queda mejor? ¡Nos vemos pronto! 💚`;
 
@@ -4010,7 +4010,7 @@ function openWhatsAppForPatient(id) {
   if (!phone) { alert('Sin número de teléfono.'); return; }
   if (!phone.startsWith('52') && phone.length===10) phone = '52'+phone;
   const firstName = (p.owner||'').split(' ')[0];
-  const msg = `¡Hola ${firstName}! 🐾 Soy Ana de Anamalitos. Te contacto sobre ${p.petname}.`;
+  const msg = `¡Hola ${firstName}! 🐾 Somos el equipo de Anamalitos. Te contactamos sobre ${p.petname}.`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
